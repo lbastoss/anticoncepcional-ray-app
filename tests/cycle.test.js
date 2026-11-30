@@ -61,6 +61,14 @@ test('fuso de Brasília no servidor (UTC)', () => {
   assert.deepEqual(brNow(new Date('2026-12-01T02:45:00Z')), { key: '2026-11-30', min: T(23, 45) });
 });
 
+test('começou a usar no meio da cartela: dias anteriores não contam como esquecidos', () => {
+  const c = { ...s, activeDays: 28, pauseDays: 0, packStart: '2026-11-04', since: '2026-11-30' };
+  assert.equal(dayInfo('2026-11-30', c).pill, 27);
+  assert.equal(dayStatus('2026-11-29', c, {}, '2026-11-30', 0), 'before');
+  assert.equal(dayStatus('2026-11-30', c, {}, '2026-11-30', T(20, 31)), 'late');
+  assert.deepEqual(monthSummary(2026, 10, c, {}, '2026-11-30'), { active: 0, taken: 0, missed: 0 });
+});
+
 test('texto do lembrete', () => {
   assert.match(message('Raiany', 0).title, /Raiany, hora da pílula/);
   assert.match(message('Raiany', 75).body, /1h15/);

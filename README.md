@@ -4,7 +4,7 @@ App web (PWA) para a Raiany controlar o anticoncepcional: marca o comprimido do 
 
 - JS puro + Firebase via CDN (sem build)
 - Login Google + Firestore (cada usuária só vê os próprios dados)
-- Cartela configurável: 21+7, 24+4, 28 contínuo ou personalizada; nos dias de pausa não há lembrete
+- Cartela configurável: padrão **28 contínuo** (cartelas emendadas, sem pausa); também aceita 21+7, 24+4 ou personalizada
 - Sem `apiKey` em `js/config.js` → roda em **modo demo** (localStorage)
 
 ## Rodar local

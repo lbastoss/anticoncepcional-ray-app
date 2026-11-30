@@ -1,5 +1,5 @@
 // Service worker: cache do app (funciona offline) + recebe os lembretes push.
-const CACHE = 'ray-v1';
+const CACHE = 'ray-v2';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/cycle.js', 'js/store.js', 'js/config.js',

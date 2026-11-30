@@ -2,17 +2,18 @@
 // Funções puras — usadas pelo app e pelo script de lembretes.
 
 export const PRESETS = [
+  { id: '28-0', label: '28 contínuo', activeDays: 28, pauseDays: 0 },
   { id: '21-7', label: '21 + 7 pausa', activeDays: 21, pauseDays: 7 },
   { id: '24-4', label: '24 + 4 pausa', activeDays: 24, pauseDays: 4 },
-  { id: '28-0', label: '28 contínuo', activeDays: 28, pauseDays: 0 },
 ];
 
 export const DEFAULT_SETTINGS = {
   name: 'Raiany',
   time: '20:30',
-  activeDays: 21,
-  pauseDays: 7,
+  activeDays: 28, // contínuo: cartelas emendadas, sem pausa
+  pauseDays: 0,
   packStart: null, // 'YYYY-MM-DD' do 1º comprimido da cartela de referência
+  since: null, // 'YYYY-MM-DD' em que começou a usar o app (antes disso nada conta como esquecido)
 };
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -73,7 +74,7 @@ export function dayStatus(k, s, logs, todayKey, nowMinutes) {
   const info = dayInfo(k, s);
   if (logs[k]) return 'taken';
   if (info.type === 'pause') return 'pause';
-  if (info.before) return 'before';
+  if (info.before || (s.since && diffDays(k, s.since) < 0)) return 'before';
   const d = diffDays(k, todayKey);
   if (d > 0) return 'future';
   if (d < 0) return 'missed';

@@ -127,6 +127,7 @@ function renderCalendar(dir) {
   const month = new Date(y, m, 1).toLocaleDateString('pt-BR', { month: 'long' });
   $('.js-month').textContent = `${month[0].toUpperCase()}${month.slice(1)} ${y}`;
 
+  $('.js-lg-pause').hidden = !s.pauseDays;
   const sum = monthSummary(y, m, s, state.logs, key);
   $('.js-summary').innerHTML = sum.active
     ? `<b>${sum.taken}</b> de ${sum.active} tomados` + (sum.missed ? ` · ${sum.missed} esquecido${sum.missed > 1 ? 's' : ''}` : '')
@@ -210,7 +211,7 @@ function renderPush() {
   const btn = $('.js-push');
   const help = $('.js-push-help');
   btn.disabled = false;
-  help.textContent = `Avisamos às ${state.settings.time} e a cada 15 min até você marcar. Nos dias de pausa, nada.`;
+  help.textContent = `Avisamos às ${state.settings.time} e a cada 15 min até você marcar.` + (state.settings.pauseDays ? ' Nos dias de pausa, nada.' : '');
   if (isIOS && !standalone()) {
     status.textContent = 'Indisponível no Safari';
     btn.textContent = 'Ativar'; btn.disabled = true;
@@ -263,7 +264,7 @@ async function resyncPush() {
 }
 
 // ---------- Onboarding ----------
-const ob = { active: 21, pause: 7, pill: 1, preset: '21-7' };
+const ob = { active: 28, pause: 0, pill: 1, preset: '28-0' };
 
 function openOnboarding() {
   $('#onboard').hidden = false;
@@ -284,6 +285,7 @@ async function saveOnboarding() {
   await save({
     activeDays: ob.active, pauseDays: ob.pause,
     packStart: packStartFromPill(key, ob.pill),
+    since: key,
     time: $('.js-ob-time').value || '20:30',
   }, 'Tudo pronto ✨');
 }
