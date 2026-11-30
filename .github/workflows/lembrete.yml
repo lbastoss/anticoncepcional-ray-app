@@ -1,0 +1,26 @@
+name: Lembrete da pílula
+
+on:
+  schedule:
+    # GitHub usa UTC. 21:00–02:45 UTC = 18:00–23:45 em Brasília, a cada 15 min.
+    # O script só envia se já passou do horário configurado no app e ela não marcou.
+    - cron: '*/15 21-23 * * *'
+    - cron: '*/15 0-2 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --omit=dev
+      - run: node reminder/send.js
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
