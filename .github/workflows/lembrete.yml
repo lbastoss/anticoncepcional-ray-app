@@ -1,12 +1,14 @@
 name: Lembrete da pílula
 
 on:
-  schedule:
-    # GitHub usa UTC. 21:00–02:45 UTC = 18:00–23:45 em Brasília, a cada 15 min.
-    # O script só envia se já passou do horário configurado no app e ela não marcou.
-    - cron: '*/15 21-23 * * *'
-    - cron: '*/15 0-2 * * *'
+  # Disparado a cada 15 min (18:00–23:45, Brasília) pelo cron-job.org via API do GitHub.
+  # O agendamento interno do GitHub (schedule) foi removido: atrasava horas e pulava execuções.
+  # O script só envia se já passou do horário configurado no app e ela não marcou.
   workflow_dispatch: {}
+
+concurrency:
+  group: lembrete
+  cancel-in-progress: false
 
 jobs:
   send:
