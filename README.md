@@ -42,7 +42,13 @@ Endereço: `https://SEU-PROJETO.web.app`. Em Authentication → Configurações 
    - `VAPID_PRIVATE_KEY` = chave privada
 5. Aba **Actions** → *Lembrete da pílula* → **Run workflow** para testar.
 
-O workflow roda a cada 15 min das 18:00 às 23:45 (Brasília) e só envia se já passou do horário configurado e o dia não foi marcado. O cron do GitHub pode atrasar alguns minutos.
+6. **Disparo pontual (cron-job.org):** o agendamento do próprio GitHub atrasa horas, então quem dispara é o [cron-job.org](https://cron-job.org) (grátis):
+   - GitHub → Settings → Developer settings → **Fine-grained tokens** → só este repositório, permissão **Actions: Read and write**.
+   - cron-job.org → novo job: `POST https://api.github.com/repos/lbastoss/anticoncepcional-ray-app/actions/workflows/lembrete.yml/dispatches`
+     com headers `Accept: application/vnd.github+json`, `Authorization: Bearer <token>`, corpo `{"ref":"main"}`,
+     a cada 15 min das 18h às 23h, fuso `America/Sao_Paulo`. Resposta esperada: **204**.
+
+O script só envia se já passou do horário configurado no app e o dia não foi marcado.
 
 ### 4. No iPhone da Raiany
 1. Abrir o site no **Safari** → Compartilhar → **Adicionar à Tela de Início**.
